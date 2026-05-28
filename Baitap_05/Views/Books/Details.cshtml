@@ -1,0 +1,41 @@
+@model Baitap_05.Models.Book
+@using Baitap_05.Models
+
+@{
+    ViewData["Title"] = "Chi tiet sach";
+    var categories = ViewBag.Categories as List<Category> ?? [];
+}
+
+<div class="row g-4 book-details">
+    <aside class="col-md-3">
+        <h1 class="h3">Chu de</h1>
+        <ul class="list-unstyled category-list">
+            @foreach (var category in categories)
+            {
+                <li>
+                    <a asp-action="Index" asp-route-categoryId="@category.CategoryId">
+                        @category.CategoryName (@category.Books.Count)
+                    </a>
+                </li>
+            }
+        </ul>
+    </aside>
+
+    <section class="col-md-9">
+        <h2 class="h4 mb-3">THONG TIN CHI TIET SACH</h2>
+        <div class="row g-4">
+            <div class="col-md-5 text-center">
+                <img class="book-detail-cover" src="~/Content/ImageBooks/@Model.Image" alt="@Model.Title" />
+            </div>
+            <div class="col-md-7">
+                <p class="detail-title">Ten sach: @Model.Title</p>
+                <p class="detail-author">Tac gia: @Model.Author</p>
+                <p><strong>Chu de:</strong> @Model.Category?.CategoryName</p>
+                <p><strong>Mo ta:</strong> @Model.Description</p>
+                <p class="detail-price">Gia bia: @Model.Price.ToString("N0") VND</p>
+                <a class="btn btn-info text-white" asp-action="Index">Dat mua</a>
+                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Sua</a>
+            </div>
+        </div>
+    </section>
+</div>

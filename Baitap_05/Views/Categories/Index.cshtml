@@ -1,0 +1,32 @@
+@model IEnumerable<Baitap_05.Models.Category>
+
+@{
+    ViewData["Title"] = "Chu de";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Danh sach chu de</h1>
+    <a class="btn btn-primary" asp-action="Create">Them chu de</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.CategoryName)</th>
+            <th>So luong sach</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>
+                <a asp-controller="Books" asp-action="Index" asp-route-categoryId="@item.CategoryId">
+                    @item.CategoryName (@item.Books.Count)
+                </a>
+            </td>
+            <td>@item.Books.Count</td>
+        </tr>
+}
+    </tbody>
+</table>

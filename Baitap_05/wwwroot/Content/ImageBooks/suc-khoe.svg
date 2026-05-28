@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="340" viewBox="0 0 240 340">
+  <rect width="240" height="340" fill="#e6fffb"/>
+  <rect x="28" y="28" width="184" height="284" fill="#ffffff" stroke="#20c997" stroke-width="4"/>
+  <path d="M120 105 C96 70 48 92 58 136 C66 172 105 199 120 220 C135 199 174 172 182 136 C192 92 144 70 120 105 Z" fill="#20c997"/>
+  <text x="120" y="265" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#087f5b">SONG KHOE</text>
+  <text x="120" y="292" text-anchor="middle" font-family="Arial" font-size="16" fill="#087f5b">MOI NGAY</text>
+</svg>

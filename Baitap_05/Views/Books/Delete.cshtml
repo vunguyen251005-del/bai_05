@@ -1,0 +1,28 @@
+@model Baitap_05.Models.Book
+
+@{
+    ViewData["Title"] = "Xoa sach";
+}
+
+<h1 class="h3 mb-3">Xoa sach</h1>
+<p>Ban co chac chan muon xoa cuon sach nay?</p>
+
+<div class="d-flex gap-3 align-items-start mb-3">
+    <img class="book-cover-preview" src="~/Content/ImageBooks/@Model.Image" alt="@Model.Title" />
+    <dl class="row mb-0">
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Title)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Title)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Author)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Author)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Category)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Category!.CategoryName)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Price)</dt>
+        <dd class="col-sm-8">@Model.Price.ToString("N0") VND</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xoa</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Quay lai</a>
+</form>

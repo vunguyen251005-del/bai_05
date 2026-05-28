@@ -1,0 +1,59 @@
+@model IEnumerable<Baitap_05.Models.Book>
+@using Baitap_05.Models
+
+@{
+    ViewData["Title"] = "Sach";
+    var categories = ViewBag.Categories as List<Category> ?? [];
+    int? selectedCategoryId = ViewBag.SelectedCategoryId as int?;
+}
+
+<div class="row g-4">
+    <aside class="col-md-3">
+        <h1 class="h3">Chu de</h1>
+        <ul class="list-unstyled category-list">
+            <li>
+                <a class="@(selectedCategoryId == null ? "fw-semibold" : "")" asp-action="Index">Tat ca (@Model.Count())</a>
+            </li>
+            @foreach (var category in categories)
+            {
+                <li>
+                    <a class="@(selectedCategoryId == category.CategoryId ? "fw-semibold" : "")"
+                       asp-action="Index"
+                       asp-route-categoryId="@category.CategoryId">
+                        @category.CategoryName (@category.Books.Count)
+                    </a>
+                </li>
+            }
+        </ul>
+    </aside>
+
+    <section class="col-md-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 mb-0">Danh sach sach</h2>
+            <a class="btn btn-primary" asp-action="Create">Them moi</a>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-lg-4">
+                    <article class="book-card h-100">
+                        <a asp-action="Details" asp-route-id="@item.Id">
+                            <img class="book-cover" src="~/Content/ImageBooks/@item.Image" alt="@item.Title" />
+                        </a>
+                        <div class="book-card-body">
+                            <h3 class="book-title">@item.Title</h3>
+                            <p class="mb-1">Tac gia: @item.Author</p>
+                            <p class="book-price">@item.Price.ToString("N0") VND</p>
+                            <div class="d-flex gap-2">
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Chi tiet</a>
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                <a class="btn btn-sm btn-success" asp-action="Delete" asp-route-id="@item.Id">Xoa</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </section>
+</div>

@@ -1,0 +1,12 @@
+.vs/
+bin/
+obj/
+*.user
+*.db
+*.db-shm
+*.db-wal
+*.log
+DataProtectionKeys/
+Baitap_05/DataProtectionKeys/
+Baitap_05/bin/
+Baitap_05/obj/

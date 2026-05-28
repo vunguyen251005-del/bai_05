@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="340" viewBox="0 0 240 340">
+  <rect width="240" height="340" fill="#f5f5f5"/>
+  <rect x="28" y="24" width="184" height="292" fill="#ffffff" stroke="#cfcfcf" stroke-width="4"/>
+  <text x="120" y="160" text-anchor="middle" font-family="Arial" font-size="22" fill="#555">BOOK</text>
+  <text x="120" y="195" text-anchor="middle" font-family="Arial" font-size="14" fill="#777">No image</text>
+</svg>

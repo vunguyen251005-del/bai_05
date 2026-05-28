@@ -1,0 +1,17 @@
+@model Baitap_05.Models.Book
+
+@{
+    ViewData["Title"] = "Them sach";
+}
+
+<h1 class="h3 mb-3">Them sach</h1>
+
+<form asp-action="Create" enctype="multipart/form-data" class="col-lg-7">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Them moi</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Quay lai</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

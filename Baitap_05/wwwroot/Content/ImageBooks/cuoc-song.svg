@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="340" viewBox="0 0 240 340">
+  <rect width="240" height="340" fill="#fff3d8"/>
+  <path d="M0 250 C60 210 120 280 240 230 L240 340 L0 340 Z" fill="#e9a64b"/>
+  <circle cx="185" cy="70" r="34" fill="#f4c95d"/>
+  <text x="28" y="82" font-family="Arial" font-size="24" font-weight="700" fill="#1b365d">CUOC SONG</text>
+  <text x="28" y="116" font-family="Arial" font-size="24" font-weight="700" fill="#1b365d">RAT GIONG</text>
+  <text x="28" y="150" font-family="Arial" font-size="24" font-weight="700" fill="#1b365d">CUOC DOI</text>
+  <text x="28" y="300" font-family="Arial" font-size="15" fill="#4a4a4a">Hai Do</text>
+</svg>
